@@ -1,4 +1,4 @@
-// csc Program.cs D4S.cs D4SHandlers.cs JsonItems.cs D4SShell.cs D4SShellHandlers.cs
+// csc Program.cs D4S.cs D4SHandlers.cs JsonItems.cs D4SShellHandlers.cs
 
 using System.Net;
 using System.Threading.Tasks;
