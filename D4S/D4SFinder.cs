@@ -1,4 +1,4 @@
-// csc Program.cs D4S.cs D4SHandlers.cs JsonItems.cs D4SShellHandlers.cs
+// csc /win32icon:icon.ico D4SFinder.cs D4S.cs D4SHandlers.cs JsonItems.cs D4SShellHandlers.cs
 
 using System.Net;
 using System.Threading.Tasks;

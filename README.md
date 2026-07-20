@@ -1,10 +1,10 @@
-# SearchFiles
+# D4SFinder
 
 バックエンドに **D4S** を使用したファイル検索用ローカルWebアプリです
 
 ## 構成
 
-- Program.exe      : D4S サーバー
+- D4SFinder.exe    : D4S サーバー
 - Front            : フロントエンド
 - Json             : JsonDirectoryTree
 - D4S              : バックエンドのソース
