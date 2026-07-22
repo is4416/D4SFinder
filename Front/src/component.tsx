@@ -158,12 +158,21 @@ const fnNum = (
 
 const getSortFn = (key: string | undefined) => {
 
-	const desc    = key?.startsWith("r_") ?? false
+	const desc = key?.startsWith("r_") ?? false
+
+	// type + name 順
+	const def = (a: JsonFile | JsonDirectory, b: JsonFile | JsonDirectory) => {
+		const r = fnStr(val => val instanceof JsonFile ? "file" : "directory", desc)(a, b)
+		return r === 0
+			? fnStr(val => val.name, desc)(a, b)
+			: r
+	}
+
 	const sortKey = desc ? key?.slice(2) : key
 
 	switch (sortKey) {
 		case "type"          : return fnStr(val => val instanceof JsonFile ? "file" : "directory", desc)
-		case "name"          : return fnStr(val => val.name, desc)
+		case "name"          : return def
 		case "extension"     : return fnStr(val => val instanceof JsonFile ? val.extension : "", desc)
 		case "attributes"    : return fnNum(val => val.attributes, desc)
 		case "size"          : return fnNum(val => val instanceof JsonFile ? val.size : 0, desc)
@@ -171,7 +180,8 @@ const getSortFn = (key: string | undefined) => {
 		case "lastAccessTime": return fnStr(val => val.lastAccessTimeUtc, desc)
 		case "lastWriteTime" : return fnStr(val => val.lastWriteTimeUtc, desc)
 	}
-	return fnStr(val => "", true)
+
+	return def
 } // end getSortFn
 
 // ---------- ---------- ---------- ---------- ----------
@@ -448,14 +458,17 @@ const ToolBar = (
 	/**
 	 * ルートディレクトリの追加作成
 	 */
-	const action_addRootDirectory = (state: State) => {
+	const action_addRootDirectory = (state: State, e: MouseEvent) => {
 		return [{
 			...state,
 			message: "add root directory..."
 		}, async (dispatch: Dispatch<State>) => {
 
-			// ファイル選択ダイアログを開く
-			const path = await openFolderDialog("Create Directory Tree", "")
+			// shift が押されたときはクリップボードをパスとして取得
+			const path = e.shiftKey
+				? await navigator.clipboard.readText()
+				: await openFolderDialog("Create Directory Tree", "")
+
 			if (path === "") return
 
 			withLoadingDialog(async () => {
@@ -534,7 +547,7 @@ const ToolBar = (
 
 		<button
 			type    = "button"
-			title   = "add root directory"
+			title   = "add root directory [shift + click = clipboard]"
 			onclick = { action_addRootDirectory }
 		>
 			<img src = "./img/addFolder.svg" />
