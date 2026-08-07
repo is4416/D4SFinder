@@ -43,7 +43,7 @@ public static class D4SHandlers
 
 			if (!Path.IsPathRooted(path))
 			{
-				path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, path);
+				path = Path.Combine(Directories.ApplicationDirectory, path);
 			}
 
 			if (!Directory.Exists(path))
@@ -79,7 +79,7 @@ public static class D4SHandlers
 
 			if (!Path.IsPathRooted(path))
 			{
-				path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, path);
+				path = Path.Combine(Directories.ApplicationDirectory, path);
 			}
 
 			if (json == "" || !Directory.Exists(path))

@@ -8,6 +8,21 @@ using System.Web.Script.Serialization;
 using System.Diagnostics;
 
 // ---------- ---------- ---------- ---------- ----------
+// Directories
+// ---------- ---------- ---------- ---------- ----------
+
+public static class Directories
+{
+		public static readonly string ApplicationDirectory =
+				Path.GetDirectoryName(
+						Process.GetCurrentProcess().MainModule.FileName
+				) ?? "";
+
+		public static readonly string CurrentDirectory =
+			Environment.CurrentDirectory;
+}
+
+// ---------- ---------- ---------- ---------- ----------
 // Json
 // ---------- ---------- ---------- ---------- ----------
 
@@ -99,7 +114,7 @@ public class D4S
 		_routes   = new Dictionary<Tuple<HttpMethod, string>, Func<HttpListenerContext, Task>>();
 		_isListen = false;
 		_root     = Path.GetFullPath(
-			Path.Combine(AppDomain.CurrentDomain.BaseDirectory, rootPath)
+			Path.Combine(Directories.ApplicationDirectory, rootPath)
 		);
 
 		if (!Directory.Exists(_root))
@@ -189,7 +204,7 @@ public class D4S
 			if (!Path.IsPathRooted(app))
 			{
 				var local = Path.GetFullPath(
-					Path.Combine(AppDomain.CurrentDomain.BaseDirectory, app)
+					Path.Combine(Directories.ApplicationDirectory, app)
 				);
 				if (File.Exists(local))
 				{
@@ -282,7 +297,7 @@ public class D4S
 
 			if (!Path.IsPathRooted(path))
 			{
-				path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, path);
+				path = Path.Combine(Directories.ApplicationDirectory, path);
 			}
 
 			var parent = Path.GetDirectoryName(path);
@@ -324,7 +339,7 @@ public class D4S
 
 			if (!Path.IsPathRooted(path))
 			{
-				path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, path);
+				path = Path.Combine(Directories.ApplicationDirectory, path);
 			}
 
 			if (!File.Exists(path))
