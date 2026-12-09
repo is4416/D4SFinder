@@ -112,3 +112,19 @@ input[type="text"] {
 	display              : grid;
 	grid-template-columns: repeat(8, 1fr);
 }
+
+dialog:has(#loadingDialog) {
+	margin          : auto auto;
+	border          : none;
+	outline         : none;
+	background-color: transparent;
+}
+
+#loadingDialog {
+	display    : flex;
+	align-items: center;
+
+	> svg {
+		margin-left: 5px;
+	}
+}

@@ -405,6 +405,8 @@ const ToolBar = (
 						navigatorIndex: 0
 					})
 				})
+			}, {
+				id: "loadingDialog"
 			})
 		}]
 	} // end action_changeSelect
@@ -503,6 +505,8 @@ const ToolBar = (
 						value   : `complete add directory: ${ name }`
 					})
 				])
+			}, {
+				id: "loadingDialog"
 			})
 		}]
 	} // end action_addRootDirectory
@@ -837,6 +841,8 @@ const Finder = (
 						value   : `complete rebuild: ${ current.name }`
 					})
 				])
+			}, {
+				id: "loadingDialog"
 			})
 		}]
 	} // end action_rebuild
