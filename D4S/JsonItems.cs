@@ -215,26 +215,31 @@ public class JsonDirectory : JsonItem
 			// new + update
 			foreach(var f in fileInfoList)
 			{
-				string key = f.Name;
+				try {
+					string key = f.Name;
 
-				object value;
-				if (files.TryGetValue(key, out value))
-				{
-					// update
-					var item = (Dictionary<string, object>) value;
-					string lastWriteTimeUtc = (string) item["lastWriteTimeUtc"];
-					if (lastWriteTimeUtc != f.LastWriteTimeUtc.ToString("o"))
+					object value;
+					if (files.TryGetValue(key, out value))
 					{
+						// update
+						var item = (Dictionary<string, object>) value;
+						string lastWriteTimeUtc = (string) item["lastWriteTimeUtc"];
+						if (lastWriteTimeUtc != f.LastWriteTimeUtc.ToString("o"))
+						{
+							files[key] = new JsonFile(f).ToObject();
+						}
+					}
+					else
+					{
+						// new
 						files[key] = new JsonFile(f).ToObject();
 					}
 				}
-				else
+				catch (Exception err)
 				{
-					// new
-					files[key] = new JsonFile(f).ToObject();
+					Console.WriteLine("error: diff file " + f.FullName + " " + err.Message);
 				}
 			}
-
 		}
 		catch (Exception err)
 		{
@@ -281,18 +286,25 @@ public class JsonDirectory : JsonItem
 					continue;
 				}
 
-				string key = d.Name;
+				try
+				{
+					string key = d.Name;
 
-				object value;
-				if (directories.TryGetValue(key, out value))
-				{
-					// update
-					directories[key] = JsonDirectory.Diff((Dictionary<string, object>) value, d);
+					object value;
+					if (directories.TryGetValue(key, out value))
+					{
+						// update
+						directories[key] = JsonDirectory.Diff((Dictionary<string, object>) value, d);
+					}
+					else
+					{
+						// new
+						directories[key] = new JsonDirectory(d).ToObject();
+					}
 				}
-				else
+				catch (Exception err)
 				{
-					// new
-					directories[key] = new JsonDirectory(d).ToObject();
+					Console.WriteLine("error: diff directory " + d.FullName + " " + err.Message);
 				}
 			}
 		}

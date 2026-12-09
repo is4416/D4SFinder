@@ -279,7 +279,7 @@ public class D4S
 					var output = outputTask.Result;
 					var error  = errorTask.Result;
 
-					if (!string.IsNullOrEmpty(error))
+					if (process.ExitCode != 0 && !string.IsNullOrEmpty(error))
 					{
 						return server.WriteTextAsync(ctx, error, statusCode: 500);
 					}
@@ -564,12 +564,12 @@ public class D4S
 								value = value.Substring(0, value.Length - 2);
 							}
 
-							int namePos = header.IndexOf("name=\"");
+							int namePos = header.IndexOf("; name=\"");
 
 							if (namePos < 0)
 								continue;
 
-							namePos += 6;
+							namePos += 8;
 
 							int nameEnd = header.IndexOf("\"", namePos);
 
@@ -659,7 +659,7 @@ public class D4S
 
 		if (stream.CanSeek)
 		{
-			res.ContentLength64 = stream.Length;
+			res.ContentLength64 = stream.Length - stream.Position;
 		}
 
 		using (var output = res.OutputStream)
@@ -786,7 +786,7 @@ public class D4S
 		// static
 		string root = _root;
 		string path = Path.GetFullPath(
-			Path.Combine(_root , url.TrimStart('/'))
+			Path.Combine(_root , Uri.UnescapeDataString(url).TrimStart('/'))
 		);
 
 		// traversal防止
