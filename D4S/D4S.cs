@@ -732,7 +732,11 @@ public class D4S
 	private bool CheckOrigin(HttpListenerContext ctx)
 	{
 		var origin  = ctx.Request.Headers["Origin"];
-		return !string.IsNullOrEmpty(origin) && string.Equals(origin, _origin, StringComparison.OrdinalIgnoreCase);
+		if (string.IsNullOrEmpty(origin))
+		{
+			return ctx.Request.HttpMethod == "GET";
+		}
+		return string.Equals(origin, _origin, StringComparison.OrdinalIgnoreCase);
 	}
 
 	// private

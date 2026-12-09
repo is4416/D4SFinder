@@ -826,7 +826,7 @@ const Finder = (
 
 				current.rebuild(await res.json())
 
-				saveToFile(
+				await saveToFile(
 					JSON.stringify(current.root.toObject()),
 					"./json/" + current.root.name,
 				)

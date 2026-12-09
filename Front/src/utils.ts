@@ -94,7 +94,7 @@ const explorer = (path: string, select: boolean = false): Promise<void> => {
 
 	const args = select
 		? JSON.stringify(["/e, /select,", path])
-		: path
+		: JSON.stringify([path])
 
 	data.append("app", "explorer")
 	data.append("args", args)
