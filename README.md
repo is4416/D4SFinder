@@ -15,7 +15,7 @@
 
 ### 組み込み
 
-- getSeparator   : GET  - セパレータ文字を取得
+- getSeparator   : POST - セパレータ文字を取得
 - executeProcess : POST - 外部アプリケーションを起動 (`path`, `args`)
 - saveToFile     : POST - テキストを保存 (`data`, `path`)
 - loadFromFile   : POST - ファイルを読み込む (`path`)
