@@ -266,7 +266,9 @@ const getThumbnail = async (state: State, item: JsonFile | JsonDirectory): Promi
 const effect_initialize = async (dispatch: Dispatch<State>) => {
 
 	// get separator
-	const separator = await fetch("/api/getSeparator").then(data => data.text())
+	const separator = await fetch("/api/getSeparator", {
+		method: "POST"
+	}).then(data => data.text())
 
 	// get files
 	const getFiles = async (rootPath: string): Promise<readonly JsonFile[]> => {

@@ -287,13 +287,7 @@ public class JsonDirectory : JsonItem
 				if (directories.TryGetValue(key, out value))
 				{
 					// update
-					var item = (Dictionary<string, object>) value;
-					string lastWriteTimeUtc = (string) item["lastWriteTimeUtc"];
-
-					if (lastWriteTimeUtc != d.LastWriteTimeUtc.ToString("o"))
-					{
-						directories[key] = JsonDirectory.Diff((Dictionary<string, object>) value, d);
-					}
+					directories[key] = JsonDirectory.Diff((Dictionary<string, object>) value, d);
 				}
 				else
 				{
