@@ -126,7 +126,7 @@ internal static class D4SShell
 
 			using (Graphics g = Graphics.FromImage(bitmap))
 			{
-				g.DrawIcon(icon, 0, 0);
+				g.DrawIcon(icon, new Rectangle(0, 0, size, size));
 			}
 
 			return bitmap;

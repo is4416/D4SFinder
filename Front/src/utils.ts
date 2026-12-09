@@ -93,7 +93,7 @@ const explorer = (path: string, select: boolean = false): Promise<void> => {
 	const data = new FormData()
 
 	const args = select
-		? JSON.stringify(["/e, /select,", path])
+		? JSON.stringify(["/e,", `/select,"${ path }"`])
 		: JSON.stringify([path])
 
 	data.append("app", "explorer")

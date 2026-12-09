@@ -292,7 +292,7 @@ const effect_initialize = async (dispatch: Dispatch<State>) => {
 	// create rootDirectories
 	const rootDirectories: RootDirectory[] = [
 		{ name: "ルート選択"},
-		...(await getFiles("./json")).map(f => ({
+		...(await getFiles("./json").catch(() => [])).map(f => ({
 			name: f.name,
 			path: f.getFullPath(separator)
 		}))
@@ -407,6 +407,11 @@ const ToolBar = (
 				})
 			}, {
 				id: "loadingDialog"
+			}).catch(err => {
+				dispatch((state: State) => [{ ...state, message: "" }, effect_toast({
+					keyNames: ["message"],
+					value   : `error: ${ err.message }`
+				})])
 			})
 		}]
 	} // end action_changeSelect
@@ -469,11 +474,15 @@ const ToolBar = (
 		}, async (dispatch: Dispatch<State>) => {
 
 			// shift が押されたときはクリップボードをパスとして取得
-			const path = e.shiftKey
+			const path = (e.shiftKey
 				? await navigator.clipboard.readText()
 				: await openFolderDialog("Create Directory Tree", "")
+			).trim()
 
-			if (path === "") return
+			if (path === "") {
+				dispatch((state: State) => ({ ...state, message: "" }))
+				return
+			}
 
 			withLoadingDialog(async () => {
 				// createDirectoryTree
@@ -507,6 +516,11 @@ const ToolBar = (
 				])
 			}, {
 				id: "loadingDialog"
+			}).catch(err => {
+				dispatch((state: State) => [{ ...state, message: "" }, effect_toast({
+					keyNames: ["message"],
+					value   : `error: ${ err.message }`
+				})])
 			})
 		}]
 	} // end action_addRootDirectory
@@ -832,10 +846,11 @@ const Finder = (
 				)
 
 				dispatch((state: State) => [
-				{
-					...state,
-					message: ""
-				},
+					setLocalState(
+						{ ...state, message: "" },
+						idSearchResult,
+						{ cacheRoot: undefined }
+					),
 					effect_toast<State>({
 						keyNames: ["message"],
 						value   : `complete rebuild: ${ current.name }`
@@ -843,6 +858,11 @@ const Finder = (
 				])
 			}, {
 				id: "loadingDialog"
+			}).catch(err => {
+				dispatch((state: State) => [{ ...state, message: "" }, effect_toast({
+					keyNames: ["message"],
+					value   : `error: ${ err.message }`
+				})])
 			})
 		}]
 	} // end action_rebuild
@@ -1287,6 +1307,7 @@ const SearchResult = (
 			let success = 0
 
 			for (let i = 0; i < imageItems.length; i += BATCH_SIZE) {
+				if (!dialog.open) break
 
 				// 対象範囲の抽出
 				const buffer = imageItems.slice(i, i + BATCH_SIZE)

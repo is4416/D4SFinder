@@ -301,7 +301,7 @@ const attributesToString = (attributes: number):string => {
  * バイトを文字列に成形
  */
 const sizeToString = (byte: number) => {
-	if (byte < 104) return `${ byte } M`
+	if (byte < 104) return `${ byte } B`
 
 	const kb = byte / 1024
 	if (kb < 100) return `${ kb.toFixed(1) } KB`
