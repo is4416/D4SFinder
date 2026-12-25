@@ -49,15 +49,21 @@ class JsonItem {
 	#json  : JsonItemData
 	#tag   : {
 		nameLower: string
+		pathLower: string
 		[key: string]: any
 	}
 
 	constructor(parent: JsonDirectory | null, name: string , json: JsonItemData) {
+		const nameLower = name.normalize().toLowerCase()
+
 		this.#parent = parent
 		this.#name   = name
 		this.#json   = json
 		this.#tag    = {
-			nameLower: name.normalize().toLocaleLowerCase()
+			nameLower: nameLower,
+			pathLower: parent
+				? parent.getFullPath(" ").normalize().toLowerCase() + " " + nameLower
+				: nameLower
 		}
 	}
 
@@ -79,6 +85,7 @@ class JsonItem {
 	set tag(
 		value: {
 			nameLower: string
+			pathLower: string
 			[key: string]: any
 		}
 	) { this.#tag = value }
@@ -132,9 +139,14 @@ class JsonItem {
 	 * jsonから再構築する, tagもリセット
 	 */
 	rebuild(json: JsonItemData): void {
+		const nameLower = this.name.normalize().toLowerCase()
+
 		this.#json = json
 		this.#tag  = {
-			nameLower: this.name.normalize().toLowerCase()
+			nameLower: nameLower,
+			pathLower: this.parent
+				? this.parent.getFullPath(" ").normalize().toLowerCase() + " " + nameLower
+				: nameLower
 		}
 	}
 }
@@ -218,9 +230,9 @@ class JsonDirectory extends JsonItem {
 	}
 
 	override rebuild(json: JsonDirectoryData): void {
-		super.rebuild(json)
-
 		this.#path = json.path
+
+		super.rebuild(json)
 
 		this.#files = Object.entries(json.files)
 			.map(([key, val]) => new JsonFile(this, key, val))

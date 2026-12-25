@@ -10,6 +10,17 @@ import type { RootDirectory, State } from "./component"
 import { effect_initialize, ToolBar, Finder, SearchResult } from "./component"
 
 // ---------- ---------- ---------- ---------- ----------
+// action_changeSearchType
+// ---------- ---------- ---------- ---------- ----------
+
+const action_changeSearchType = (state: State, typeName: string) => {
+	return {
+		...state,
+		searchType: typeName
+	}
+}
+
+// ---------- ---------- ---------- ---------- ----------
 // entry point
 // ---------- ---------- ---------- ---------- ----------
 
@@ -22,6 +33,7 @@ addEventListener("load", () => {
 
 		searchText     : "",
 		histories      : [] as string[],
+		searchType     : "fileName",
 
 		filter: {
 			file     : true,
@@ -40,6 +52,26 @@ addEventListener("load", () => {
 		view: (state: State) => (<body class = "overflowHidden flexColumn space">
 			<header>
 				<ToolBar state = { state } idFinder = "finder" />
+					<label>
+						<input
+							type     = "radio"
+							name     = "search"
+							value    = "path"
+							checked  = { state.searchType === "path" }
+							onchange = { [action_changeSearchType, "path"] }
+						/>
+						<span>path</span>
+					</label>
+					<label>
+						<input
+							type     = "radio"
+							name     = "search"
+							value    = "fileName"
+							checked  = { state.searchType === "fileName" }
+							onchange = { [action_changeSearchType, "fileName"] }
+						/>
+						<span>file name</span>
+					</label>
 			</header>
 
 			<main class = "flexGrow overflowHidden">

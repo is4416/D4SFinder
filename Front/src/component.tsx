@@ -68,6 +68,7 @@ interface State {
 
 	searchText: string
 	histories : string[]
+	searchType: string // "path" or "fileName"
 
 	filter?: {
 		file     : boolean
@@ -113,12 +114,18 @@ interface SearchResultLocalState {
  * keys: 先頭が "!" で始まる場合、排他的検索となる
  */
 const hitTest = (
-	item: JsonFile | JsonDirectory,
-	keys: string[]
+	item      : JsonFile | JsonDirectory,
+	keys      : string[],
+	searchType: string
 ): boolean => {
 	if (keys.length === 0) return false
 
-	const text = item.tag.nameLower
+	// ファイルネームしか見ていない
+	// searchType === "path" の場合は、パスを使用
+	// const text = item.tag.nameLower
+	const text = searchType === "path"
+		? item.tag.pathLower
+		: item.tag.nameLower
 
 	return keys.every(key => key.startsWith("!")
 		? !text.includes(key.slice(1))
@@ -623,7 +630,7 @@ const Finder = (
 	].map(item => {
 		item.tag = {
 			...item.tag,
-			hit: hitTest(item, keys)
+			hit: hitTest(item, keys, state.searchType)
 		}
 		return item
 	}).filter(item => {
@@ -1142,7 +1149,7 @@ const SearchResult = (
 				if (item instanceof JsonDirectory && !state.filter?.directory) continue
 				if ((item.attributes & 2) && !state.filter?.hide) continue
 				if ((item.attributes & 4) && !state.filter?.system) continue
-				if (!hitTest(item, keys)) continue
+				if (!hitTest(item, keys, state.searchType)) continue
 
 				result.push(item)
 
